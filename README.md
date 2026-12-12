@@ -30,20 +30,19 @@ eklendi. TÜBİTAK 2204-A Lise Öğrencileri Araştırma Projeleri için hazırl
   verir, bulamazsa "bulamadım" der. Her cevapta "Dinle" ve "Kaynaklar" vardır.
 - **Mini oyunlar:** Yapboz, Eşleştirme ve kaynaklı sorulardan oluşan Bilgi Testi
   (37 soru; her sorunun altında "Kaynağı incele" bağlantısı).
-- **Hesaplar (Firebase kurulunca açılır):** Kurulum yapılmadan önce favoriler, gezilen yerler
-  ve rozetler yalnız kullanıcının kendi cihazında saklanır; üyelik ve yorum ekranı gösterilmez.
-  Kurulumdan sonra: e-posta ya da Google ile üyelik. Favoriler, gezilen ve gitmek istenen yerler,
-  rotalar, oyun ilerlemesi ve rozetler hesapta saklanır; yalnızca gerekli bilgiler istenir
-  (görünen ad, e-posta). Verilerimi indir, hesabımı sil, Aydınlatma Metni (KVKK).
-- **Yorumlar:** Her yer için 1–5 yıldız ve yorum. Yazmak için doğrulanmış e-posta gerekir;
-  küfür, bağlantı ve telefon numarası engellenir; uygunsuz yorumlar "Bildir" ile iletilir.
+- **Kişisel liste:** Favoriler, gezilen ve gitmek istenen yerler, rotalar ve oyun ilerlemesi
+  yalnız kullanıcının kendi cihazında saklanır. Hiçbir kişisel bilgi (ad, e-posta, şifre) toplanmaz.
 - Arama, kategoriler, ziyaret saatleri, paylaşma ve aranabilir kaynakça.
 
 ## Çalıştırma
 
-`index.html` dosyasını tarayıcıda açmak yeterli. Üyelik ve yorumlar için bir kez Firebase
-kurulumu gerekir: **FIREBASE-KURULUM.md** dosyasına bakın. Güvenlik kuralları `firestore.rules`
-dosyasındadır.
+`index.html` dosyasını tarayıcıda açmak yeterli; kurulum gerekmez. Telefonda tarayıcının
+"Ana ekrana ekle" seçeneğiyle uygulama gibi kullanılabilir.
+
+## Gelecek aşama
+
+Hesap (e-posta ya da Google ile giriş) ve yorum sistemi kodda hazırdır ama henüz açılmadı;
+açılması için Firebase kurulumu ve kişisel veriler için KVKK sürecinin tamamlanması gerekir.
 
 ## Kaynaklar ve görseller
 
@@ -54,7 +53,9 @@ Wikimedia Commons). Görsellerin kullanım koşulları kendi kaynaklarına aitti
 
 ## Yapay zekâ kullanımı
 
-Bu projede yapay zekâ (Claude, Anthropic) kullanıldı; Pencere'deki tahminî canlandırma
-resimleri Canva'nın yapay zekâsıyla üretildi ve uygulamada bu açıkça yazılır. Uygulamanın kodu, 3B model programları,
-doku desenleri ve eski çizimlerin fotoğraflarla hizalanması yapay zekâ ile yapıldı; öğrenci
-yönlendirdi, içerik kurallarını koydu ve sonuçları denetledi. Kaynak araştırmasında da yapay zekâdan yararlanıldı; her bilginin kaynağı uygulamada gösterilir. Ayrıntı proje raporundaki beyandadır.
+EŞİK'in fikri, kapsamı, içerik kuralları ("kaynağını görmediğimiz bilgiyi eklemiyoruz"), kaynak
+araştırması ve araştırma tasarımı öğrenciye aittir. Kodlama, 3B model programları ve eski
+çizimlerin fotoğraflarla hizalanması gibi teknik işlerde yapay zekâdan (Claude, Anthropic)
+yardım alındı; öğrenci bu işleri yönlendirdi, her sonucu denetledi ve son kararları verdi.
+Pencere'deki tahminî canlandırma resimleri Canva'nın yapay zekâsıyla üretildi ve uygulamada
+"Yapay zekâ ile tahminî" diye açıkça işaretlenir. Ayrıntı proje raporundaki beyandadır.

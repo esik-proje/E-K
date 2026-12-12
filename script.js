@@ -4767,6 +4767,25 @@ const hesabim = (function () {
       ]
     }
   };
+  // Hesap sistemi (Firebase) kurulmadıysa: hesap/yorum anlatan metinleri cihaz moduna göre yaz.
+  if (!sunucu.kurulu) {
+    const degis = (sayfa, soru, yeniSoru, cevap) => {
+      const b = BILGILER[sayfa] && BILGILER[sayfa].bolumler;
+      if (!b) return;
+      const i = b.findIndex((x) => x[0] === soru);
+      if (i < 0) return;
+      if (cevap === null) b.splice(i, 1); else b[i] = [yeniSoru || soru, cevap];
+    };
+    degis("proje", "Nasıl yaptık? 5. Hesaplar ve yorumlar", "Nasıl yaptık? 5. Kişisel veriler", "EŞİK şu an hiçbir kişisel bilgi toplamaz: üyelik yoktur, ad, e-posta ya da şifre istenmez. Favoriler, gezdiğin yerler, rotalar ve oyun ilerlemen yalnız kendi cihazının tarayıcısında saklanır. Hesap ve yorum sistemi kodda hazırdır; gerekli izinler tamamlanınca açılacaktır.");
+    degis("sss", "Neden üye olmalıyım?", "Üye olmam gerekiyor mu?", "Hayır. EŞİK'in bütün bölümleri üyeliksiz kullanılır. Favorilerin ve gezdiğin yerler kendi cihazında saklanır; başka bir cihazda görünmez.");
+    degis("sss", "Bilgilerim nerede saklanıyor?", null, "Yalnız kendi cihazında, tarayıcının hafızasında. İnternete gönderilmez. Tarayıcının site verilerini silersen bu bilgiler de silinir.");
+    degis("sss", "Yorumumu kimler görür?", "Yorum yazabilir miyim?", "Yorum bölümü hesap sistemiyle birlikte açılacak. Şimdilik yorum yazılamaz.");
+    degis("gizlilik", "Hangi bilgileri topluyoruz?", null, "Hiçbir kişisel bilgi toplamıyoruz. Üyelik yok; ad, e-posta ya da şifre istenmez.");
+    degis("gizlilik", "Nerede saklanıyor?", null, "Favorilerin, gezdiğin yerler, rotaların ve oyun ilerlemen yalnız kendi cihazının tarayıcısında saklanır; bize ya da başka bir yere gönderilmez.");
+    degis("gizlilik", "Kimler görebilir?", null, "Bu bilgileri yalnız sen, kendi cihazında görebilirsin.");
+    if (BILGILER.aydinlatma) BILGILER.aydinlatma.bolumler.unshift(["Şu anki durum", "EŞİK'te henüz hesap sistemi açık değil ve hiçbir kişisel veri işlenmiyor. Aşağıdaki metin, hesap ve yorum sistemi açıldığında geçerli olacaktır."]);
+  }
+
   const bilgiPenceresi = $(".bilgi-penceresi");
   let bilgiAcan = null;
   function bilgiAc(anahtar, dugme) {

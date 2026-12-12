@@ -5674,3 +5674,15 @@ body.gorev-modu .alt-sekmeler { display: none !important; }
 body.gorev-modu .oyun-secim-karti:not(.oyun-tur-yapboz) { display: none; }
 body.gorev-modu .yapboz-onarim form, body.gorev-modu .yapboz-onarim .puzzle-sonuclar { display: none !important; }
 .yapboz-yerler button[hidden] { display: none !important; }
+
+/* =====================================================================
+   22. DOKUNMA ALANLARI (denetim, 12 Aralık 2026)
+   Küçük noktalar ve kaynak numaraları görünüşte aynı kalır; parmakla
+   basılabilen alan görünmez bir çerçeveyle büyütülür.
+   ===================================================================== */
+.manset-noktalar button, .manset-durdur, .fotograf-noktasi,
+.yer-detay-penceresi .detay-noktalar button, .kaynak-ref { position: relative; }
+.manset-noktalar button::after, .manset-durdur::after, .fotograf-noktasi::after,
+.yer-detay-penceresi .detay-noktalar button::after, .kaynak-ref::after {
+  content: ""; position: absolute; inset: -10px -4px;
+}
