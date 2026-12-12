@@ -1850,7 +1850,7 @@ const detay = {
   $(".detay-paylas", pencere).addEventListener("click", async function () {
     const yer = detay.yer;
     // Bilgisayardaki dosyadan açılmışsa (file://) yayın adresi paylaşılır
-    const kok = location.protocol === "file:" ? "https://aysenaz1402naz-beep.github.io/E-K/" : location.href.split("#")[0];
+    const kok = location.protocol === "file:" ? "https://esik-proje.github.io/E-K/" : location.href.split("#")[0];
     const adres = kok + "#yer-" + yerKimligi(yer.ad);
     const veri = { title: yer.ad + " | EŞİK", text: yer.ad + " (" + yer.konum + ") EŞİK'te:", url: adres };
     if (navigator.share) {
