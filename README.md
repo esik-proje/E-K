@@ -7,6 +7,14 @@ eklendi. TÜBİTAK 2204-A Lise Öğrencileri Araştırma Projeleri için hazırl
 
 ## Öne çıkanlar
 
+- **Kanıt katmanı:** Tarihçedeki her cümle kanıt düzeyine göre işaretlenir: kaynaklı bilgi,
+  tahmin, tartışmalı ya da efsane. Kaynak numarasına basınca kaynağın türü de görünür
+  (birincil kaynak, resmî kurum ya da ikincil kaynak). Her yerde "Tartışmalı ve Belirsiz
+  Noktalar" bölümü, kaynakların ayrıştığı ya da yalnız tahmin yürüttüğü bilgileri toplar.
+- **"Bu tahmin nasıl yapıldı?":** Yapay zekâ ile üretilen her canlandırmada, resmin nasıl
+  hazırlandığı, ana öğelerinin kaynaktaki karşılığı ve hangi ayrıntıların tahmin olduğu yazar.
+- **Öğretmenler İçin:** Öğretmen bir yer seçer, o yer için görev QR kodu oluşur. Öğrenciler
+  QR'ı okutunca uygulama o yerde, 5 adımlık görev listesi ve 30 dakikalık sayaçla açılır.
 - **Geçmişe Açılan Pencere (6 yerin hepsinde):** Pencere her yerde önce bir **tahminî
   canlandırma** ile açılır: kaynaklardaki bilgilerden yazılan tarifle yapay zekâya (Canva)
   çizdirilmiş, üzerinde "Yapay zekâ ile tahminî" yazan bir resim. Ardından bir yerin güncel fotoğrafı, aynı açıdan
@@ -27,7 +35,7 @@ eklendi. TÜBİTAK 2204-A Lise Öğrencileri Araştırma Projeleri için hazırl
   Sketchfab modelleri, model sahibinin adıyla.
 - **EŞİK Rehber (mini asistan):** Her yer sayfasında fotoğrafın köşesindeki düğmeyle açılır.
   İnternete bağlı bir sohbet robotu değildir; yalnız uygulamadaki kaynaklı cümlelerden cevap
-  verir, bulamazsa "bulamadım" der. Her cevapta "Dinle" ve "Kaynaklar" vardır.
+  verir, bulamazsa "bulamadım" der. Her cevapta "Dinle" ve "Kaynaklar" vardır; destekleyen tarayıcılarda soru sesle de sorulabilir.
 - **Mini oyunlar:** Yapboz, Eşleştirme ve kaynaklı sorulardan oluşan Bilgi Testi
   (37 soru; her sorunun altında "Kaynağı incele" bağlantısı).
 - **Kişisel liste:** Favoriler, gezilen ve gitmek istenen yerler, rotalar ve oyun ilerlemesi

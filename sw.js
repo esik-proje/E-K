@@ -17,7 +17,7 @@
 // çift tıklayıp açınca (file://) devreye girmez, uygulama yine çalışır.
 // =====================================================================
 
-const SURUM = "v43";
+const SURUM = "v44";
 const KABUK_DOLABI = "esik-kabuk-" + SURUM;
 const FOTO_DOLABI = "esik-fotograflar";      // sürümler arasında korunur
 const EN_FAZLA_FOTO = 400;
@@ -26,14 +26,16 @@ const KABUK = [
   "./",
   "./index.html",
   "./kaynakca.html",
-  "./style.css?v=43",
-  "./script.js?v=43",
-  "./asistan.js?v=43",
-  "./gorev.js?v=43",
-  "./veri.js?v=43",
-  "./sunucu.js?v=43",
-  "./firebase-ayarlari.js?v=43",
-  "./kaynakca.js?v=43",
+  "./ogretmen.html",
+  "./qrcode.js?v=44",
+  "./style.css?v=44",
+  "./script.js?v=44",
+  "./asistan.js?v=44",
+  "./gorev.js?v=44",
+  "./veri.js?v=44",
+  "./sunucu.js?v=44",
+  "./firebase-ayarlari.js?v=44",
+  "./kaynakca.js?v=44",
   "./favicon.svg",
   "./manifest.webmanifest",
   "./simge-192.png",

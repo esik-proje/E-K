@@ -354,6 +354,7 @@
     <form class="asistan-form">
       <label class="gorunmez" for="asistan-soru">Sorunu yaz</label>
       <input id="asistan-soru" type="text" autocomplete="off" maxlength="200" placeholder="Bir soru sor...">
+      <button type="button" class="asistan-mikrofon" aria-label="Sesle sor" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
       <button type="submit"><span>Gönder</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5 21 3Z"/></svg></button>
     </form>`;
   document.body.append(pencere);
@@ -525,8 +526,9 @@
             pencere.querySelectorAll(".asistan-eylem .caliyor").forEach((x) => { x.classList.remove("caliyor"); x.querySelector("span").textContent = "Dinle"; });
             const u = new SpeechSynthesisUtterance(okunacak);
             u.lang = "tr-TR";
-            const ses = speechSynthesis.getVoices().find((v) => /^tr/i.test(v.lang || ""));
+            const ses = typeof window.esikEnIyiSes === "function" ? window.esikEnIyiSes() : speechSynthesis.getVoices().find((v) => /^tr/i.test(v.lang || ""));
             if (ses) u.voice = ses;
+            u.rate = ses && window.esikSesPuani && window.esikSesPuani(ses) >= 3 ? 1 : 0.92;
             const bitti = () => { d.classList.remove("caliyor"); d.querySelector("span").textContent = "Dinle"; };
             u.onend = bitti; u.onerror = bitti;
             d.classList.add("caliyor"); d.querySelector("span").textContent = "Durdur";
@@ -576,6 +578,33 @@
     try { cevap = cevapla(sorgu || gosterilen, baglamYer); }
     catch (hata) { console.error(hata); cevap = { yazi: "Bir hata oldu, sorunu biraz farklı yazar mısın?", oneriler: ornekSorular(baglamYer) }; }
     cevapGoster(cevap);
+  }
+
+  // Sesle soru sorma: tarayıcının konuşma tanıma özelliği varsa (Chrome, Android) mikrofon düğmesi görünür
+  const KonusmaTanima = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const mikrofon = pencere.querySelector(".asistan-mikrofon");
+  if (KonusmaTanima) {
+    mikrofon.hidden = false;
+    let tanima = null;
+    const bitir = () => { mikrofon.setAttribute("aria-pressed", "false"); mikrofon.classList.remove("dinliyor"); giris.placeholder = "Bir soru sor..."; tanima = null; };
+    mikrofon.addEventListener("click", () => {
+      if (tanima) { tanima.stop(); return; }
+      tanima = new KonusmaTanima();
+      tanima.lang = "tr-TR";
+      tanima.interimResults = true;
+      tanima.maxAlternatives = 1;
+      mikrofon.setAttribute("aria-pressed", "true");
+      mikrofon.classList.add("dinliyor");
+      giris.placeholder = "Dinliyorum, sorunu söyle...";
+      let son = "";
+      tanima.onresult = (o) => {
+        son = [...o.results].map((r) => r[0].transcript).join(" ").trim();
+        giris.value = son;
+      };
+      tanima.onerror = () => { bitir(); };
+      tanima.onend = () => { const s = son; bitir(); if (s) { giris.value = ""; sor(s); } };
+      try { tanima.start(); } catch (e) { bitir(); }
+    });
   }
 
   form.addEventListener("submit", (olay) => {

@@ -5686,3 +5686,58 @@ body.gorev-modu .yapboz-onarim form, body.gorev-modu .yapboz-onarim .puzzle-sonu
 .yer-detay-penceresi .detay-noktalar button::after, .kaynak-ref::after {
   content: ""; position: absolute; inset: -10px -4px;
 }
+
+/* 23. Kanıt katmanı: cümlelerin kanıt düzeyi (Pencere'deki güven renkleriyle aynı) */
+:root { --kanit-tartismali: #b7802a; --kanit-efsane: #5b7187; }
+.kanit-lejant { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 4px 0 10px; font-size: .78rem; color: var(--ikincil); }
+.kanit-ac { font: inherit; font-weight: 600; border: 1px solid var(--cizgi); background: var(--beyaz); color: var(--yazi); border-radius: 999px; padding: 3px 10px; cursor: pointer; }
+.kanit-ac[aria-pressed="true"] { background: var(--yazi); color: var(--beyaz); border-color: var(--yazi); }
+.kanit-etiket { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.kanit-etiket::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+.kanit-etiket.kanit-kesin { color: var(--guven-kesin); }
+.kanit-etiket.kanit-tahmin { color: var(--guven-tahmin); }
+.kanit-etiket.kanit-tartismali { color: var(--kanit-tartismali); }
+.kanit-etiket.kanit-efsane { color: var(--kanit-efsane); }
+body:not(.kanit-kapali) .kanit-cumle { text-decoration-line: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-skip-ink: none; }
+body:not(.kanit-kapali) .kanit-cumle.kanit-kesin { text-decoration-line: none; }
+body:not(.kanit-kapali) .kanit-cumle.kanit-tahmin { text-decoration-color: var(--guven-tahmin); text-decoration-style: dashed; }
+body:not(.kanit-kapali) .kanit-cumle.kanit-tartismali { text-decoration-color: var(--kanit-tartismali); text-decoration-style: wavy; }
+body:not(.kanit-kapali) .kanit-cumle.kanit-efsane { text-decoration-color: var(--kanit-efsane); text-decoration-style: dotted; }
+body.kanit-kapali .kanit-lejant .kanit-etiket { opacity: .45; }
+.kaynak-turu { font-size: .78rem; margin: 6px 0; padding: 4px 8px; border-radius: 6px; background: var(--acik-tas); }
+.kaynak-turu-birincil { border-left: 3px solid var(--guven-kesin); }
+.kaynak-turu-resmi { border-left: 3px solid var(--kiremit); }
+.kaynak-turu-ikincil { border-left: 3px solid var(--ikincil); }
+.detay-belirsiz-giris { color: var(--ikincil); font-size: .9rem; }
+.detay-belirsiz-liste { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 10px; }
+.detay-belirsiz-liste li { padding: 10px 12px; border: 1px solid var(--cizgi); border-radius: 10px; background: var(--beyaz); line-height: 1.5; }
+.detay-belirsiz-liste .kanit-etiket { font-size: .75rem; font-weight: 700; }
+.gp-nasil { margin: 12px 0; padding: 12px 14px; border: 1px solid var(--cizgi); border-radius: 12px; background: var(--beyaz); }
+.gp-nasil h4 { margin: 0 0 6px; font-size: 1rem; }
+.gp-nasil-adimlar { margin: 0 0 8px; padding-left: 20px; display: grid; gap: 4px; }
+.gp-nasil-dayanak { list-style: none; padding: 0; margin: 6px 0 10px; display: grid; gap: 8px; }
+.gp-nasil-dayanak li { line-height: 1.5; }
+.gp-nasil-soru { margin: 10px 0 0; padding: 8px 10px; border-radius: 8px; background: var(--acik-tas); font-style: italic; }
+
+/* 24. Öğretmenler için sayfası */
+.ogretmen-kart { background: var(--beyaz); border: 1px solid var(--cizgi); border-radius: 16px; padding: 20px; line-height: 1.6; }
+.ogretmen-etiket { display: block; font-weight: 700; margin: 14px 0 6px; }
+.ogretmen-sec { font: inherit; padding: 10px 12px; border: 1px solid var(--cizgi); border-radius: 10px; width: 100%; max-width: 360px; background: var(--beyaz); }
+.ogretmen-qr-alani { display: grid; grid-template-columns: minmax(180px, 260px) 1fr; gap: 24px; align-items: start; margin-top: 18px; }
+.ogretmen-qr svg { width: 100%; height: auto; display: block; }
+.ogretmen-qr-alani h2 { margin: 0 0 4px; font-size: 1.3rem; }
+.ogretmen-adres a { color: var(--kiremit); word-break: break-all; }
+.ogretmen-adimlar { padding-left: 20px; margin: 10px 0 16px; }
+.ogretmen-dugmeler { display: flex; gap: 10px; flex-wrap: wrap; }
+.ogretmen-dugme { font: inherit; font-weight: 600; border: 0; border-radius: 10px; padding: 10px 16px; background: var(--kiremit); color: #fff; cursor: pointer; }
+.ogretmen-dugme.ikincil { background: var(--acik-tas); color: var(--yazi); }
+@media (max-width: 600px) { .ogretmen-qr-alani { grid-template-columns: 1fr; } .ogretmen-qr { max-width: 260px; } }
+@media print {
+  .ogretmen-sayfasi .sayfa-ust .geri-dugmesi, .ogretmen-sec, .ogretmen-etiket, .ogretmen-dugmeler { display: none !important; }
+  .ogretmen-kart { border: 0; }
+}
+.asistan-form .asistan-mikrofon { padding: 0; flex: none; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--cizgi); background: var(--beyaz); color: var(--yazi); display: grid; place-items: center; cursor: pointer; }
+.asistan-mikrofon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.asistan-form .asistan-mikrofon.dinliyor { background: var(--kiremit); color: #fff; border-color: var(--kiremit); animation: mikrofon-nabiz 1.2s ease-in-out infinite; }
+@keyframes mikrofon-nabiz { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--kiremit) 25%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .asistan-mikrofon.dinliyor { animation: none; } }

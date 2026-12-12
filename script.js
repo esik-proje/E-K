@@ -196,6 +196,66 @@ function kaynakliMetin(metin, yer) {
   return parca;
 }
 
+// ---- Kanıt katmanı ----
+// Her cümle, dilinden ve kaynağından anlaşılan kanıt düzeyine göre etiketlenir:
+//   kesin: kaynakta doğrudan yazan bilgi · tahmin: kaynağın "düşünülür, muhtemelen" diye verdiği bilgi
+//   tartismali: kaynakların ayrıştığı bilgi · efsane: tarihsel belge değil, anlatı
+const KANIT = {
+  kesin: { ad: "Kaynaklı bilgi", aciklama: "Kaynakta doğrudan yazıyor." },
+  tahmin: { ad: "Tahmin", aciklama: "Kaynak bunu kesin değil, olası ya da düşünülen bir bilgi olarak veriyor." },
+  tartismali: { ad: "Tartışmalı", aciklama: "Kaynaklar bu konuda farklı şeyler söylüyor." },
+  efsane: { ad: "Efsane", aciklama: "Tarihsel bir belge değil; anlatılan bir hikâye." }
+};
+const KANIT_TARTISMALI = /tartışmal|tartışıl|ayrışı|farklı görüş|bazı araştırmacı|kimi araştırmacı|kesin değil|kesin olarak bilinm|bilinmiyor|belirsiz|görüş ayrılı/i;
+const KANIT_EFSANE = /efsane|destan|rivayet|söylence|mitoloji/i;
+const KANIT_TAHMIN = /düşünül|muhtemel|tahmin|sanıl|olabilir|olası|ilişkilendiril|öne sürül|belki|varsayıl|yorumlan/i;
+
+function kanitDuzeyi(cumle) {
+  if (KANIT_TARTISMALI.test(cumle)) return "tartismali";
+  if (KANIT_EFSANE.test(cumle)) return "efsane";
+  if (KANIT_TAHMIN.test(cumle)) return "tahmin";
+  return "kesin";
+}
+
+function cumlelereBol(metin) {
+  return String(metin).split(/(?<=[.!?…])\s+(?=[A-ZÇĞİÖŞÜ“"'(0-9])/).filter(Boolean);
+}
+
+// Metni cümle cümle kanıt etiketiyle yazar (kaynak numaraları yine tıklanabilir)
+function kanitliMetin(metin, yer) {
+  const parca = document.createDocumentFragment();
+  cumlelereBol(metin).forEach(function (cumle, i) {
+    if (i) parca.append(" ");
+    const duzey = kanitDuzeyi(cumle);
+    const span = document.createElement("span");
+    span.className = "kanit-cumle kanit-" + duzey;
+    span.dataset.kanit = duzey;
+    span.title = KANIT[duzey].ad + ": " + KANIT[duzey].aciklama;
+    span.append(kaynakliMetin(cumle, yer));
+    parca.append(span);
+  });
+  return parca;
+}
+
+// Kaynağın türü: birincil (döneminde ya da yerinde yapılmış kayıt), resmî kurum, ikincil (araştırma)
+function kaynakTuru(kaynak) {
+  const k = String((kaynak && kaynak.kunye) || "");
+  const yil = (k.match(/\b(1[5-9]\d\d)\b/) || [])[1];
+  if (/yazıt|kitabe|epigraf/i.test(k) || (yil && Number(yil) < 1930)) return { tur: "birincil", ad: "Birincil kaynak", aciklama: "Döneminde ya da yerinde yapılmış gözlem, çizim veya kayıt." };
+  if (/Bakanlı|muze\.gov|ktb\.gov|kulturportali|UNESCO|Müdürlüğü|Valiliği|Belediyesi/i.test(k)) return { tur: "resmi", ad: "Resmî kurum", aciklama: "Bakanlık, müze ya da UNESCO gibi resmî bir kurumun yayını." };
+  return { tur: "ikincil", ad: "İkincil kaynak", aciklama: "Birincil kaynaklara dayanan araştırma, kitap ya da makale." };
+}
+
+// Kanıt katmanını aç / kapat (tercih cihazda saklanır)
+if (localStorage.getItem("esik-kanit") === "kapali") document.body.classList.add("kanit-kapali");
+document.addEventListener("click", function (olay) {
+  const dugme = olay.target.closest && olay.target.closest(".kanit-ac");
+  if (!dugme) return;
+  const kapali = document.body.classList.toggle("kanit-kapali");
+  localStorage.setItem("esik-kanit", kapali ? "kapali" : "acik");
+  document.querySelectorAll(".kanit-ac").forEach((d) => d.setAttribute("aria-pressed", String(!kapali)));
+});
+
 // Ekranın altında birkaç saniye görünen kısa bildirim.
 // Açık bir pencere (dialog) varsa onun içine konur, yoksa pencerenin arkasında kalırdı.
 function kisaBildirim(metin) {
@@ -234,7 +294,11 @@ function kaynakBalonu(dugme, yer, numara) {
   baglanti.target = "_blank";
   baglanti.rel = "noopener";
   baglanti.textContent = "Kaynakçada aç ↗";
-  balon.append(baslik, kunye, baglanti);
+  const tur = kaynakTuru(kaynak);
+  const turYazi = document.createElement("p");
+  turYazi.className = "kaynak-turu kaynak-turu-" + tur.tur;
+  turYazi.textContent = tur.ad + " · " + tur.aciklama;
+  balon.append(baslik, kunye, turYazi, baglanti);
 
   // Balon, numaranın bulunduğu pencerenin içine konur (pencerelerin üstünde görünsün diye)
   const kap = dugme.closest("dialog") || document.body;
@@ -1650,12 +1714,27 @@ const detay = {
       <section class="detay-bolum detay-tarihce" aria-labelledby="detay-tarihce-baslik" hidden>
         <div>
           <h3 id="detay-tarihce-baslik">Tarihsel Geçmiş</h3>
+          <div class="kanit-lejant" role="group" aria-label="Kanıt katmanı">
+            <button type="button" class="kanit-ac" aria-pressed="true">Kanıt katmanı</button>
+            <span class="kanit-etiket kanit-kesin">Kaynaklı bilgi (işaretsiz)</span>
+            <span class="kanit-etiket kanit-tahmin">Tahmin</span>
+            <span class="kanit-etiket kanit-tartismali">Tartışmalı</span>
+            <span class="kanit-etiket kanit-efsane">Efsane</span>
+          </div>
           <p class="detay-tarihce-metni"></p>
           <div class="detay-devami" id="detay-tarihce-devami" hidden></div>
           <button type="button" class="detay-devam-dugmesi" aria-expanded="false" aria-controls="detay-tarihce-devami" hidden><span>Devamını oku</span> <span class="detay-devam-ok" aria-hidden="true">▾</span></button>
           <p class="detay-metin-kaynak detay-tarihce-kaynak"></p>
         </div>
         <button type="button" class="detay-dinle" data-bolum="tarihce" aria-pressed="false">${svg(SIMGELER.oynat)} <span>Tanıtımı dinle</span></button>
+      </section>
+
+      <section class="detay-bolum detay-belirsiz" aria-labelledby="detay-belirsiz-baslik" hidden>
+        <div>
+          <h3 id="detay-belirsiz-baslik">Tartışmalı ve Belirsiz Noktalar</h3>
+          <p class="detay-belirsiz-giris">Tarih kesin bilgilerden olduğu kadar açık sorulardan da oluşur. Kaynakların ayrıştığı ya da yalnız tahmin yürüttüğü noktalar:</p>
+          <ul class="detay-belirsiz-liste"></ul>
+        </div>
       </section>
 
       <section class="detay-bolum detay-efsaneler" aria-labelledby="detay-efsane-baslik" hidden>
@@ -1766,6 +1845,8 @@ const detay = {
     if (!turkceSesler.length) sesleriYukle();
     return [...turkceSesler].sort((a, b) => sesPuani(b) - sesPuani(a))[0] || null;
   }
+  window.esikEnIyiSes = enIyiSes;
+  window.esikSesPuani = sesPuani;
   function okunacakBicim(metin) {
     return String(metin)
       .replace(/\s?\[\d+\]/g, "")
@@ -1822,6 +1903,10 @@ const detay = {
         if (!("speechSynthesis" in window)) return;
         const ses = enIyiSes();
         const dogal = Boolean(ses && sesPuani(ses) >= 3);
+        if ((!ses || sesPuani(ses) < 2) && !sessionStorage.getItem("esik-ses-ipucu")) {
+          sessionStorage.setItem("esik-ses-ipucu", "1");
+          kisaBildirim("Bu cihazda yalnız basit bir Türkçe ses var. Daha doğal ses için EŞİK'i Microsoft Edge ile açabilirsin.");
+        }
         const parcalar = okumaParcalari(detay.yer, bolum, dogal);
         parcalar.forEach(function (parca, i) {
           const okuma = new SpeechSynthesisUtterance(parca);
@@ -1933,7 +2018,7 @@ const detay = {
     // veri.devami varsa "Devamını oku / Daha az göster" ile açılıp kapanır.
     // [n] numaraları Geçmişe Açılan Pencere'nin kaynak listesine bağlanır (kaynak balonu).
     function kaynakliBolum(veri, metinAlani, kaynakAlani) {
-      metinAlani.replaceChildren(kaynakliMetin(veri.metin, yer));
+      metinAlani.replaceChildren(kanitliMetin(veri.metin, yer));
       const bolum = metinAlani.closest(".detay-bolum");
       const devami = $(".detay-devami", bolum);
       const dugme = $(".detay-devam-dugmesi", bolum);
@@ -1947,7 +2032,7 @@ const detay = {
           parca.append(altBaslik);
         }
         const metin = document.createElement("p");
-        metin.append(kaynakliMetin(p.metin, yer));
+        metin.append(kanitliMetin(p.metin, yer));
         parca.append(metin);
         return parca;
       }));
@@ -1980,6 +2065,23 @@ const detay = {
     $(".detay-efsaneler .detay-dinle", pencere).hidden = !dinlenebilir(yer.efsaneler);
     $(".detay-efsaneler", pencere).hidden = !yer.efsaneler;
     if (yer.efsaneler) kaynakliBolum(yer.efsaneler, $(".detay-efsane-metni", pencere), $(".detay-efsane-kaynak", pencere));
+
+    $$(".kanit-ac", pencere).forEach((d) => d.setAttribute("aria-pressed", String(!document.body.classList.contains("kanit-kapali"))));
+    // Tartışmalı ve belirsiz noktalar: tarihçedeki "tartışmalı" ve "tahmin" cümleleri, kaynaklarıyla
+    const belirsizler = (yer.tarihce ? [yer.tarihce.metin, ...(yer.tarihce.devami || []).map((d) => d.metin)] : [])
+      .flatMap(cumlelereBol)
+      .map((c) => [kanitDuzeyi(c), c])
+      .filter(([d]) => d === "tartismali" || d === "tahmin")
+      .sort((a, b) => (a[0] === "tartismali" ? 0 : 1) - (b[0] === "tartismali" ? 0 : 1));
+    $(".detay-belirsiz", pencere).hidden = belirsizler.length === 0;
+    $(".detay-belirsiz-liste", pencere).replaceChildren(...belirsizler.map(function ([duzey, cumle]) {
+      const li = document.createElement("li");
+      const etiket = document.createElement("span");
+      etiket.className = "kanit-etiket kanit-" + duzey;
+      etiket.textContent = KANIT[duzey].ad;
+      li.append(etiket, " ", kaynakliMetin(cumle, yer));
+      return li;
+    }));
 
     // İlgili Yayınlar: boş tür gösterilmez; hiçbiri yoksa bölüm gizlenir
     // Her tür bir kart; kartın içindeki liste kendi içinde aşağı kayar (ince kaydırma çubuğu)
@@ -2784,13 +2886,41 @@ const pencere = (function () {
   // Yer verisinde pencere yoksa yalnızca güncel fotoğrafla basit bir pencere kur
   // Her yerin ilk durağı: yapay zekâ ile, kaynaklı bilgilere göre üretilmiş tahminî canlandırma
   const TAHMINI = {
-    Aspendos: ["aspendos", "MS 2. yüzyıl", "Roma dönemi, tiyatro yeni bitmişken"],
-    Perge: ["perge", "MS 2. yüzyıl", "Roma dönemi, sütunlu cadde ve kapı"],
-    Karain: ["karain", "Buzul Çağı", "Yontma Taş Çağı'nda mağara ağzı"],
-    Yivli: ["yivli-minare", "14. yüzyıl sonu", "1373'teki altı kubbeli cami ile"],
-    Termessos: ["termessos", "MS 2. yüzyıl", "Roma dönemi, dağ kenti"],
-    Alanya: ["alanya", "1230'lar", "Selçuklu dönemi, Kızıl Kule ve tersane"]
+    Aspendos: ["aspendos", "MS 2. yüzyıl", "Roma dönemi, tiyatro yeni bitmişken", /sahne|oturma|cavea|tiyatro|Zenon/i],
+    Perge: ["perge", "MS 2. yüzyıl", "Roma dönemi, sütunlu cadde ve kapı", /sütunlu|cadde|kule|kapı|su kanal/i],
+    Karain: ["karain", "Buzul Çağı", "Yontma Taş Çağı'nda mağara ağzı", /mağara|ağz|alet|ateş|Yontma/i],
+    Yivli: ["yivli-minare", "14. yüzyıl sonu", "1373'teki altı kubbeli cami ile", /kubbe|cami|minare|tuğla|yiv/i],
+    Termessos: ["termessos", "MS 2. yüzyıl", "Roma dönemi, dağ kenti", /tiyatro|dağ|sur|Güllük|agora/i],
+    Alanya: ["alanya", "1230'lar", "Selçuklu dönemi, Kızıl Kule ve tersane", /Kızıl Kule|tersane|sur|Selçuklu|kale/i]
   };
+  // "Bu tahmin nasıl yapıldı?": yöntem, resimdeki öğelerin kaynaktaki karşılığı ve bir eleştirel düşünme sorusu
+  function tahminNasilYapildi(yer, durak) {
+    const kutu = yeniOge("div", "gp-nasil");
+    kutu.append(yeniOge("h4", "", "Bu tahmin nasıl yapıldı?"));
+    const adimlar = yeniOge("ol", "gp-nasil-adimlar");
+    ["EŞİK'teki kaynaklı bilgilerden, o dönemde yapının nasıl göründüğünü anlatan bir tarif yazıldı.",
+     "Bu tarif yapay zekâya (Canva) verildi ve bir resim çizdirildi.",
+     "Resim kaynaklarla karşılaştırılır: kaynakta yazmayan her şey tahmin sayılır ve öyle işaretlenir."].forEach((m) => adimlar.append(yeniOge("li", "", m)));
+    kutu.append(adimlar);
+    const tarihce = yer.tarihce ? [yer.tarihce.metin, ...(yer.tarihce.devami || []).map((d) => d.metin)] : [];
+    const dayanak = durak.anahtar ? tarihce.flatMap(cumlelereBol).filter((c) => durak.anahtar.test(c) && /\[\d+\]/.test(c)).slice(0, 4) : [];
+    if (dayanak.length) {
+      kutu.append(yeniOge("p", "gp-kucuk", "Resimdeki ana öğelerin kaynaktaki karşılığı:"));
+      const liste = yeniOge("ul", "gp-nasil-dayanak");
+      dayanak.forEach(function (c) {
+        const li = document.createElement("li");
+        li.append(yeniOge("span", "gp-rozet gp-kesin", "Kaynakta"), " ", kaynakliMetin(c, yer));
+        liste.append(li);
+      });
+      kutu.append(liste);
+    }
+    const tahmin = yeniOge("p", "");
+    tahmin.append(yeniOge("span", "gp-rozet gp-tahmin", "Tahmin"), " Renkler, insanlar, kıyafetler, bitkiler, gökyüzü ve süslemeler kaynaklarda yazmaz; bunlar yapay zekânın seçimidir.");
+    kutu.append(tahmin);
+    kutu.append(yeniOge("p", "gp-nasil-soru", "Sen de dene: Resimde, yukarıdaki kaynaklı bilgilerle uyuşmayan bir şey görüyor musun? Tarihçiler de canlandırmaları böyle sorgular."));
+    return kutu;
+  }
+
   function tahminiEkle(yer, veri) {
     if (veri.tahminiEklendi) return veri;
     veri.tahminiEklendi = true;
@@ -2799,7 +2929,7 @@ const pencere = (function () {
     veri.duraklar.unshift({
       id: "tahmini", etiket: "Tahminî canlandırma", altBaslik: t[1], tur: "tahmini",
       donem: t[1] + " · " + t[2], hiza: null, belgeler: [], kaynak: [],
-      gorsel: "" + t[0] + ".jpg",
+      gorsel: "" + t[0] + ".jpg", anahtar: t[3],
       aciklama: yer.ad + ", " + t[1] + " (" + t[2] + ") belki böyle görünüyordu. Bu resim, EŞİK'teki kaynaklı bilgilerden yazılan bir tarifle yapay zekâya (Canva) çizdirildi. Fotoğraf ya da dönemin belgesi değildir: genel düzen kaynaklara dayanır, ama renkler, insanlar ve küçük ayrıntılar tahmindir. Gerçek görünüm ve dönemin belgeleri için üstteki diğer durakları seç.",
       belirsizlik: "Resmin tamamı tahminî bir canlandırmadır. Kaynaklarda yazmayan her şey (renkler, kalabalık, bitkiler, süslemeler) yapay zekânın seçimidir."
     });
@@ -3086,6 +3216,7 @@ const pencere = (function () {
     } else if (durum.panel === "tahmini") {
       panel.append(yeniOge("h3", "", "Tahminî canlandırma"));
       panel.append(yeniOge("p", "gp-tahmin-uyari", "Bu bölüm bir tahmindir. Her ayrıntı kitaplarda yazmaz; kaynakların sustuğu yerleri, kaynaklara en uygun biçimde tamamlayarak gösteriyoruz."));
+      if (durak.tur === "tahmini") panel.append(tahminNasilYapildi(durum.yer, durak));
       if (durak.tur === "canlandirma") {
         panel.append(yeniOge("p", "", "Karşılaştırmadaki geçmiş görünüm de bir canlandırmadır: " + (durak.donem || durak.altBaslik) + ". Onu hazırlayanlar da kalıntılardan yola çıkarak tahmin yürütmüştür."));
       }

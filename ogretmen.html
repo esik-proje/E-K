@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Öğretmenler İçin | EŞİK</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#faf6f0">
+  <link rel="stylesheet" href="style.css?v=44">
+</head>
+<body class="kaynakca-sayfasi ogretmen-sayfasi">
+  <main class="kaynakca-icerik">
+    <header class="sayfa-ust">
+      <a class="geri-dugmesi" href="index.html" aria-label="EŞİK ana sayfasına dön">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
+      </a>
+      <div class="kaynakca-baslik">
+        <h1>Öğretmenler İçin</h1>
+        <p>Sınıfınız için görev QR kodu oluşturun</p>
+      </div>
+    </header>
+
+    <section class="ogretmen-kart">
+      <p>Öğrenciler QR kodu okutunca EŞİK doğrudan seçtiğiniz yerde açılır. Ekranda 5 adımlık bir görev listesi ve 30 dakikalık sayaç görünür; öğrenci başka yerlere dağılmaz. Görev, öğretmenin "Görevden çık" düğmesiyle ya da sekme kapanınca biter. Hiçbir kişisel bilgi toplanmaz.</p>
+      <label class="ogretmen-etiket" for="ogretmen-yer">Gezilecek yer</label>
+      <select id="ogretmen-yer" class="ogretmen-sec"></select>
+      <div class="ogretmen-qr-alani">
+        <div id="ogretmen-qr" class="ogretmen-qr" role="img" aria-label="Görev QR kodu"></div>
+        <div>
+          <h2 id="ogretmen-yer-adi"></h2>
+          <p class="ogretmen-adres"><a id="ogretmen-baglanti" target="_blank" rel="noopener"></a></p>
+          <ol class="ogretmen-adimlar">
+            <li>Tarihsel Geçmiş'i oku</li>
+            <li>Geçmişe Açılan Pencere'yi incele</li>
+            <li>3B modeli çevir</li>
+            <li>EŞİK Rehber'e bir soru sor</li>
+            <li>Yapbozu tamamla</li>
+          </ol>
+          <div class="ogretmen-dugmeler">
+            <button type="button" id="ogretmen-yazdir" class="ogretmen-dugme">Yazdır</button>
+            <button type="button" id="ogretmen-kopyala" class="ogretmen-dugme ikincil">Bağlantıyı kopyala</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="veri.js?v=44"></script>
+  <script src="qrcode.js?v=44"></script>
+  <script>
+  (function () {
+    "use strict";
+    const kucult = (s) => s.toLocaleLowerCase("tr").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ı/g, "i").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const kok = location.protocol === "file:" ? "https://esik-proje.github.io/E-K/" : location.href.replace(/[^/]*([?#].*)?$/, "");
+    const sec = document.getElementById("ogretmen-yer");
+    // Görev kimliği: yer adının ilk kelimesi (gorev.js aynı kuralla eşleştirir)
+    yerler.forEach(function (y, i) {
+      const o = document.createElement("option");
+      o.value = kucult(y.ad.split(/\s+/)[0]);
+      o.textContent = y.ad;
+      sec.append(o);
+    });
+    const onceki = new URLSearchParams(location.search).get("yer");
+    if (onceki && [...sec.options].some((o) => o.value === onceki)) sec.value = onceki;
+    function ciz() {
+      const adres = kok + "#gorev-" + sec.value;
+      const qr = qrcode(0, "M");
+      qr.addData(adres);
+      qr.make();
+      document.getElementById("ogretmen-qr").innerHTML = qr.createSvgTag({ cellSize: 8, margin: 2, scalable: true });
+      document.getElementById("ogretmen-yer-adi").textContent = sec.options[sec.selectedIndex].textContent;
+      const a = document.getElementById("ogretmen-baglanti");
+      a.href = adres;
+      a.textContent = adres.replace(/^https?:\/\//, "");
+    }
+    sec.addEventListener("change", ciz);
+    document.getElementById("ogretmen-yazdir").addEventListener("click", () => window.print());
+    document.getElementById("ogretmen-kopyala").addEventListener("click", function () {
+      const dugme = this;
+      navigator.clipboard?.writeText(document.getElementById("ogretmen-baglanti").href).then(function () {
+        dugme.textContent = "Kopyalandı";
+        setTimeout(() => (dugme.textContent = "Bağlantıyı kopyala"), 2000);
+      });
+    });
+    ciz();
+  })();
+  </script>
+</body>
+</html>
