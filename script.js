@@ -2134,7 +2134,8 @@ const yorumlar = (function () {
   const bolum = document.createElement("section");
   bolum.className = "detay-bolum detay-yorumlar";
   bolum.setAttribute("aria-labelledby", "detay-yorum-baslik");
-  bolum.hidden = false;
+  // Hesap sistemi kurulmadıysa yorum bölümü hiç gösterilmez (yarım özellik görünmesin).
+  bolum.hidden = profil.cihazModu;
   bolum.innerHTML = `
     <div class="yorum-ust">
       <div>
@@ -4313,7 +4314,7 @@ const hesabim = (function () {
       $("strong", seviye).textContent = (sv + 1) + ". seviye · " + SEVIYELER[sv][1];
       $(".hesap-seviye-cubuk span", seviye).style.width = Math.round(100 * acik / ROZETLER.length) + "%";
       $("p", seviye).textContent = (sonraki ? "Sonraki seviye (" + sonraki[1] + ") için " + (sonraki[0] - acik) + " rozet daha. " : "En yüksek seviyedesin! ") +
-        "Gezdiğin her yer ve tamamladığın her oyun rozet kazandırır." + (profil.cihazModu ? " Arkadaşlarınla sıralama, hesap sistemi açıldığında başlayacak." : "");
+        "Gezdiğin her yer ve tamamladığın her oyun rozet kazandırır.";
       const oyna = document.createElement("button");
       oyna.type = "button";
       oyna.className = "ana-dugme";
@@ -4767,6 +4768,8 @@ const hesabim = (function () {
       ]
     }
   };
+  // Yapay zekâ kullanım beyanı (TÜBİTAK Üretken Yapay Zekâ Rehberi: araç, aşama, kullanımın niteliği)
+
   // Hesap sistemi (Firebase) kurulmadıysa: hesap/yorum anlatan metinleri cihaz moduna göre yaz.
   if (!sunucu.kurulu) {
     const degis = (sayfa, soru, yeniSoru, cevap) => {
@@ -4776,10 +4779,10 @@ const hesabim = (function () {
       if (i < 0) return;
       if (cevap === null) b.splice(i, 1); else b[i] = [yeniSoru || soru, cevap];
     };
-    degis("proje", "Nasıl yaptık? 5. Hesaplar ve yorumlar", "Nasıl yaptık? 5. Kişisel veriler", "EŞİK şu an hiçbir kişisel bilgi toplamaz: üyelik yoktur, ad, e-posta ya da şifre istenmez. Favoriler, gezdiğin yerler, rotalar ve oyun ilerlemen yalnız kendi cihazının tarayıcısında saklanır. Hesap ve yorum sistemi kodda hazırdır; gerekli izinler tamamlanınca açılacaktır.");
+    degis("proje", "Nasıl yaptık? 5. Hesaplar ve yorumlar", "Nasıl yaptık? 5. Kişisel veriler", "EŞİK şu an hiçbir kişisel bilgi toplamaz: üyelik yoktur, ad, e-posta ya da şifre istenmez. Favoriler, gezdiğin yerler, rotalar ve oyun ilerlemen yalnız kendi cihazının tarayıcısında saklanır. ");
     degis("sss", "Neden üye olmalıyım?", "Üye olmam gerekiyor mu?", "Hayır. EŞİK'in bütün bölümleri üyeliksiz kullanılır. Favorilerin ve gezdiğin yerler kendi cihazında saklanır; başka bir cihazda görünmez.");
     degis("sss", "Bilgilerim nerede saklanıyor?", null, "Yalnız kendi cihazında, tarayıcının hafızasında. İnternete gönderilmez. Tarayıcının site verilerini silersen bu bilgiler de silinir.");
-    degis("sss", "Yorumumu kimler görür?", "Yorum yazabilir miyim?", "Yorum bölümü hesap sistemiyle birlikte açılacak. Şimdilik yorum yazılamaz.");
+    degis("sss", "Yorumumu kimler görür?", null, null);
     degis("gizlilik", "Hangi bilgileri topluyoruz?", null, "Hiçbir kişisel bilgi toplamıyoruz. Üyelik yok; ad, e-posta ya da şifre istenmez.");
     degis("gizlilik", "Nerede saklanıyor?", null, "Favorilerin, gezdiğin yerler, rotaların ve oyun ilerlemen yalnız kendi cihazının tarayıcısında saklanır; bize ya da başka bir yere gönderilmez.");
     degis("gizlilik", "Kimler görebilir?", null, "Bu bilgileri yalnız sen, kendi cihazında görebilirsin.");

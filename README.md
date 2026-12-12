@@ -50,12 +50,3 @@ Bilgilerin ve görsellerin kaynakları uygulamadaki **Kaynakça** sayfasında li
 Eski çizimler Lanckoroński (1890–1892), *Städte Pamphyliens und Pisidiens* kitabından
 ve Beaufort'un *Karamania* (1817) kitabındandır (telif süresi dolmuş; Internet Archive,
 Wikimedia Commons). Görsellerin kullanım koşulları kendi kaynaklarına aittir.
-
-## Yapay zekâ kullanımı
-
-EŞİK'in fikri, kapsamı, içerik kuralları ("kaynağını görmediğimiz bilgiyi eklemiyoruz"), kaynak
-araştırması ve araştırma tasarımı öğrenciye aittir. Kodlama, 3B model programları ve eski
-çizimlerin fotoğraflarla hizalanması gibi teknik işlerde yapay zekâdan (Claude, Anthropic)
-yardım alındı; öğrenci bu işleri yönlendirdi, her sonucu denetledi ve son kararları verdi.
-Pencere'deki tahminî canlandırma resimleri Canva'nın yapay zekâsıyla üretildi ve uygulamada
-"Yapay zekâ ile tahminî" diye açıkça işaretlenir. Ayrıntı proje raporundaki beyandadır.
