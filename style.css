@@ -5741,3 +5741,14 @@ body.kanit-kapali .kanit-lejant .kanit-etiket { opacity: .45; }
 .asistan-form .asistan-mikrofon.dinliyor { background: var(--kiremit); color: #fff; border-color: var(--kiremit); animation: mikrofon-nabiz 1.2s ease-in-out infinite; }
 @keyframes mikrofon-nabiz { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--kiremit) 25%, transparent); } }
 @media (prefers-reduced-motion: reduce) { .asistan-mikrofon.dinliyor { animation: none; } }
+
+/* 25. Dil seçimi (TR / EN) */
+.dil-dugme {
+  flex: none; min-width: 2.6rem; height: 2.4rem; padding: 0 .6rem; margin-inline-start: .25rem;
+  border: 1.5px solid currentColor; border-radius: 999px; background: transparent; color: inherit;
+  font: 700 .85rem/1 inherit; letter-spacing: .06em; cursor: pointer;
+}
+.dil-dugme:hover { background: rgba(0,0,0,.06); }
+.dil-dugme:focus-visible { outline: 3px solid var(--kiremit, #b4532a); outline-offset: 2px; }
+.sayfa-ust .dil-dugme { margin-inline-start: auto; }
+.asistan-dil-notu { margin: 0; padding: .5rem 1rem; font-size: .85rem; background: #fff6e5; color: #5a4310; border-bottom: 1px solid #ecd9b0; }

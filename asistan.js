@@ -17,7 +17,9 @@
 
 (function () {
   "use strict";
-  if (typeof yerler === "undefined") return;
+  // İngilizce modda veri çevrilir; Rehber Türkçe kopyadan arar.
+  const yerler = window.esikYerlerTR || Function("return typeof yerler !== 'undefined' ? yerler : null")();
+  if (!yerler) return;
 
   // ---------- Yardımcılar ----------
   const hazirla = (m) => String(m || "")

@@ -206,9 +206,9 @@ const KANIT = {
   tartismali: { ad: "Tartışmalı", aciklama: "Kaynaklar bu konuda farklı şeyler söylüyor." },
   efsane: { ad: "Efsane", aciklama: "Tarihsel bir belge değil; anlatılan bir hikâye." }
 };
-const KANIT_TARTISMALI = /tartışmal|tartışıl|ayrışı|farklı görüş|bazı araştırmacı|kimi araştırmacı|kesin değil|kesin olarak bilinm|bilinmiyor|belirsiz|görüş ayrılı/i;
-const KANIT_EFSANE = /efsane|destan|rivayet|söylence|mitoloji/i;
-const KANIT_TAHMIN = /düşünül|muhtemel|tahmin|sanıl|olabilir|olası|ilişkilendiril|öne sürül|belki|varsayıl|yorumlan/i;
+const KANIT_TARTISMALI = /tartışmal|tartışıl|ayrışı|farklı görüş|bazı araştırmacı|kimi araştırmacı|kesin değil|kesin olarak bilinm|bilinmiyor|belirsiz|görüş ayrılı|sources (?:differ|disagree)|differ on|disagree|debated|disputed|some (?:researchers|scholars)|opinions differ|not certain|uncertain|unknown|is not known/i;
+const KANIT_EFSANE = /efsane|destan|rivayet|söylence|mitoloji|legend|epic|myth/i;
+const KANIT_TAHMIN = /düşünül|muhtemel|tahmin|sanıl|olabilir|olası|ilişkilendiril|öne sürül|belki|varsayıl|yorumlan|thought|probabl|possibl|estimat|believed|may have|might|perhaps|likely|suggested|assumed|interpreted|associated/i;
 
 function kanitDuzeyi(cumle) {
   if (KANIT_TARTISMALI.test(cumle)) return "tartismali";
@@ -2118,7 +2118,7 @@ const detay = {
       : "Henüz eklenmedi";
     const saatNotu = $(".detay-saat-notu", pencere);
     saatNotu.textContent = ziyaret.saat
-      ? ziyaret.donem + " saatleri; saatler mevsime göre değişir." + (ziyaret.not ? " " + ziyaret.not : "")
+      ? (ziyaret.donem ? ziyaret.donem + " saatleri; saatler" : "Saatler") + " mevsime göre değişir." + (ziyaret.not ? " " + ziyaret.not : "")
       : (ziyaret.not || "");
     saatNotu.hidden = !saatNotu.textContent;
     const kaynakNotu = $(".detay-kaynak-notu", pencere);
@@ -2886,12 +2886,14 @@ const pencere = (function () {
   // Yer verisinde pencere yoksa yalnızca güncel fotoğrafla basit bir pencere kur
   // Her yerin ilk durağı: yapay zekâ ile, kaynaklı bilgilere göre üretilmiş tahminî canlandırma
   const TAHMINI = {
-    Aspendos: ["aspendos", "MS 2. yüzyıl", "Roma dönemi, tiyatro yeni bitmişken", /sahne|oturma|cavea|tiyatro|Zenon/i],
-    Perge: ["perge", "MS 2. yüzyıl", "Roma dönemi, sütunlu cadde ve kapı", /sütunlu|cadde|kule|kapı|su kanal/i],
-    Karain: ["karain", "Buzul Çağı", "Yontma Taş Çağı'nda mağara ağzı", /mağara|ağz|alet|ateş|Yontma/i],
-    Yivli: ["yivli-minare", "14. yüzyıl sonu", "1373'teki altı kubbeli cami ile", /kubbe|cami|minare|tuğla|yiv/i],
-    Termessos: ["termessos", "MS 2. yüzyıl", "Roma dönemi, dağ kenti", /tiyatro|dağ|sur|Güllük|agora/i],
-    Alanya: ["alanya", "1230'lar", "Selçuklu dönemi, Kızıl Kule ve tersane", /Kızıl Kule|tersane|sur|Selçuklu|kale/i]
+    Aspendos: ["aspendos", "MS 2. yüzyıl", "Roma dönemi, tiyatro yeni bitmişken", /sahne|oturma|cavea|tiyatro|Zenon|stage|seat|theatre/i],
+    Perge: ["perge", "MS 2. yüzyıl", "Roma dönemi, sütunlu cadde ve kapı", /sütunlu|cadde|kule|kapı|su kanal|colonnad|street|tower|gate|water channel/i],
+    Karain: ["karain", "Buzul Çağı", "Yontma Taş Çağı'nda mağara ağzı", /mağara|ağz|alet|ateş|Yontma|cave|mouth|tool|fire|Palaeolithic|Paleolithic/i],
+    Yivli: ["yivli-minare", "14. yüzyıl sonu", "1373'teki altı kubbeli cami ile", /kubbe|cami|minare|tuğla|yiv|dome|mosque|minaret|brick|flut/i],
+    Termessos: ["termessos", "MS 2. yüzyıl", "Roma dönemi, dağ kenti", /tiyatro|dağ|sur|Güllük|agora|theatre|mountain|wall/i],
+    Alanya: ["alanya", "1230'lar", "Selçuklu dönemi, Kızıl Kule ve tersane", /Kızıl Kule|tersane|sur|Selçuklu|kale|Red Tower|shipyard|wall|Seljuk|castle/i],
+    Efes: ["efes", "MS 2. yüzyıl", "Roma dönemi, Celsus Kütüphanesi ve kent", /Celsus|kütüphane|tiyatro|liman|cadde|Hadrianus|library|theatre|harbour|street|Hadrian/i],
+    Göbeklitepe: ["gobeklitepe", "Yaklaşık MÖ 9000", "Neolitik Çağ, dikilitaşlı yapılar", /dikilitaş|kabartma|kireçtaşı|mekân|duvar|pillar|relief|limestone|enclosure|wall/i]
   };
   // "Bu tahmin nasıl yapıldı?": yöntem, resimdeki öğelerin kaynaktaki karşılığı ve bir eleştirel düşünme sorusu
   function tahminNasilYapildi(yer, durak) {
@@ -2930,7 +2932,7 @@ const pencere = (function () {
       id: "tahmini", etiket: "Tahminî canlandırma", altBaslik: t[1], tur: "tahmini",
       donem: t[1] + " · " + t[2], hiza: null, belgeler: [], kaynak: [],
       gorsel: "" + t[0] + ".jpg", anahtar: t[3],
-      aciklama: yer.ad + ", " + t[1] + " (" + t[2] + ") belki böyle görünüyordu. Bu resim, EŞİK'teki kaynaklı bilgilerden yazılan bir tarifle yapay zekâya (Canva) çizdirildi. Fotoğraf ya da dönemin belgesi değildir: genel düzen kaynaklara dayanır, ama renkler, insanlar ve küçük ayrıntılar tahmindir. Gerçek görünüm ve dönemin belgeleri için üstteki diğer durakları seç.",
+      aciklama: yer.ad + ", " + t[1] + " (" + t[2] + ") belki böyle görünüyordu. Bu resim, EŞİK'teki kaynaklı bilgilerden yazılan bir tarifle yapay zekâya (Canva) çizdirildi. Fotoğraf ya da dönemin belgesi değildir: genel düzen kaynaklara dayanır, ama renkler, insanlar ve küçük ayrıntılar tahmindir." + (veri.duraklar.length ? " Gerçek görünüm ve dönemin belgeleri için üstteki diğer durakları seç." : " Bugünkü görünüm için yerin sayfasındaki fotoğraflara bakabilirsin."),
       belirsizlik: "Resmin tamamı tahminî bir canlandırmadır. Kaynaklarda yazmayan her şey (renkler, kalabalık, bitkiler, süslemeler) yapay zekânın seçimidir."
     });
     return veri;
@@ -3344,7 +3346,7 @@ const pencere = (function () {
     $e(".gp-etiket-sag").title = hizaKunye ? hizaKunye.kunye : "";
     $e(".gp-donem-yazisi").textContent = durak.donem || durak.altBaslik;
     $e(".gp-not").textContent = durak.tur === "tahmini"
-      ? "Bu resim kaynaklara göre yapay zekâyla üretildi, fotoğraf değildir. Gerçeğini görmek için diğer durakları seç."
+      ? "Bu resim kaynaklara göre yapay zekâyla üretildi, fotoğraf değildir." + (veri.duraklar.length > 1 ? " Gerçeğini görmek için diğer durakları seç." : "")
       : !durak.hiza
       ? "Bu dönem için aynı açıdan bir görsel yok; karşılaştırma yapılamıyor."
       : durak.tur === "belge"
@@ -4836,7 +4838,7 @@ const hesabim = (function () {
     proje: {
       baslik: "Proje Hakkında",
       bolumler: [
-        ["EŞİK nedir?", "EŞİK, Türkiye'nin kültürel mirasını etkileşimli haritalar, geçmişe açılan tahminî canlandırmalar, 3B modeller ve eğitici oyunlarla keşfetmeyi sağlayan bir web ve mobil uygulama projesidir. İlk örnek olarak Antalya'dan altı tarihî yer eklendi; yeni yerler eklendikçe kapsam genişleyecek. TÜBİTAK 2204-A Lise Öğrencileri Araştırma Projeleri kapsamında hazırlanan bir öğrenci projesidir."],
+        ["EŞİK nedir?", "EŞİK, Türkiye'nin kültürel mirasını etkileşimli haritalar, geçmişe açılan tahminî canlandırmalar, 3B modeller ve eğitici oyunlarla keşfetmeyi sağlayan bir web ve mobil uygulama projesidir. İlk örnek olarak Antalya'dan altı, İzmir ve Şanlıurfa'dan birer tarihî yer eklendi; yeni yerler eklendikçe kapsam genişleyecek. TÜBİTAK 2204-A Lise Öğrencileri Araştırma Projeleri kapsamında hazırlanan bir öğrenci projesidir."],
         ["Neyi amaçlıyor?", "Kültürel mirası, kaynağı gösterilen bilgilerle tanıtmak; Geçmişe Açılan Pencere ile bir yapının bugünkü hâlini aynı açıdan geçmiş görünümleriyle karşılaştırmak; rota ve oyunlarla keşfi kolaylaştırmak."],
         ["İçerik kuralı", "Kaynağını gördüğümüz bilgiyi ekliyoruz, kaynağı olmayanı göstermiyoruz. Kesin olmayan bilgiler \"muhtemel\" ya da \"tahmin\" diye ayrıca işaretlenir."],
         ["Nasıl yaptık? 1. Kaynak toplama", "Tarihsel bilgiler Kültür ve Turizm Bakanlığı müze sayfaları, UNESCO listeleri, akademik kitap ve makalelerden; ziyaret saatleri resmî sayfalardan alındı. Metinler kopyalanmadı, kendi cümlelerimizle özetlendi ve her birinin altına kaynağı yazıldı."],

@@ -2,11 +2,13 @@
 
 Türkiye'nin kültürel mirasını etkileşimli haritalar, geçmişe açılan tahminî canlandırmalar,
 3B modeller ve eğitici oyunlarla keşfetmeyi sağlayan ve bu dijital deneyimin öğrenme etkisini
-araştıran bir web ve mobil uygulama projesi. İlk örnek olarak Antalya'dan altı tarihî yer
+araştıran bir web ve mobil uygulama projesi. İlk örnek olarak Antalya'dan altı, İzmir ve Şanlıurfa'dan birer tarihî yer
 eklendi. TÜBİTAK 2204-A Lise Öğrencileri Araştırma Projeleri için hazırlanıyor.
 
 ## Öne çıkanlar
 
+- **İngilizce dil seçeneği:** Üstteki EN düğmesi (ya da adreste `?lang=en`) bütün arayüzü ve yer
+  bilgilerini İngilizceye çevirir; seçim cihazda hatırlanır. Rehber şimdilik Türkçe cevap verir.
 - **Kanıt katmanı:** Tarihçedeki her cümle kanıt düzeyine göre işaretlenir: kaynaklı bilgi,
   tahmin, tartışmalı ya da efsane. Kaynak numarasına basınca kaynağın türü de görünür
   (birincil kaynak, resmî kurum ya da ikincil kaynak). Her yerde "Tartışmalı ve Belirsiz

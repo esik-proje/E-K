@@ -16,6 +16,12 @@
 // uygulama eski yola, Special:FilePath adresine kendiliğinden döner (script.js).
 // ---------------------------------------------------------------------
 const COMMONS_KLASOR = {
+  "Ephesus_-_Celsus_Library.jpg": "c/c3",
+  "Ephesus_-_Ancient_Greek_theatre.jpg": "8/8d",
+  "Ephesus_-_Arcadiane_Street_01.jpg": "1/19",
+  "Urfa_Göbeklitepe_Building_A_5296.jpg": "3/3f",
+  "Göbeklitepe_Building_C_3143.jpg": "0/03",
+  "Göbeklitepe_Building_D_5350.jpg": "c/c8",
   "Perge_Hellenistic_Gate_in_2012_6966.jpg": "0/0e",
   "Perge_theatre_in_2022.jpg": "8/86",
   "Perge_Stadium_in_2012_7306.jpg": "0/09",
@@ -1088,6 +1094,40 @@ const GECMIS_KARAIN = {
   ]
 };
 
+const GECMIS_EFES = {
+  // Kaynak numaraları: 1–2 Efes'in kendi kaynakları, 3 bugünkü fotoğraf
+  bugun: {
+    gorsel: commonsFoto("Ephesus - Celsus Library.jpg"),
+    genislik: 1280,
+    yukseklik: 883,
+    aciklama: "Celsus Kütüphanesi'nin cephesi (2014).",
+    kaynakYazisi: "Bernard Gagnon, 2014 (Wikimedia Commons, CC BY-SA 3.0)",
+    kaynak: [3]
+  },
+  duraklar: [],
+  noktalar: [],
+  ekKaynaklar: [
+    { tur: "gorsel", kunye: "Gagnon, B. (2014). Ephesus - Celsus Library [Fotoğraf]. Wikimedia Commons. Lisans: CC BY-SA 3.0.", adres: "https://commons.wikimedia.org/wiki/File:Ephesus_-_Celsus_Library.jpg" }
+  ]
+};
+
+const GECMIS_GOBEKLI = {
+  // Kaynak numaraları: 1–2 Göbeklitepe'nin kendi kaynakları, 3 bugünkü fotoğraf
+  bugun: {
+    gorsel: commonsFoto("Urfa Göbeklitepe Building A 5296.jpg"),
+    genislik: 1280,
+    yukseklik: 853,
+    aciklama: "Kazı alanında A yapısının dikilitaşları (2019).",
+    kaynakYazisi: "Dick Osseman, 2019 (Wikimedia Commons, CC BY-SA 4.0)",
+    kaynak: [3]
+  },
+  duraklar: [],
+  noktalar: [],
+  ekKaynaklar: [
+    { tur: "gorsel", kunye: "Osseman, D. (2019). Urfa Göbeklitepe Building A 5296 [Fotoğraf]. Wikimedia Commons. Lisans: CC BY-SA 4.0.", adres: "https://commons.wikimedia.org/wiki/File:Urfa_G%C3%B6beklitepe_Building_A_5296.jpg" }
+  ]
+};
+
 // Bir yerin adından kaynakça sayfası için kimlik üretir: "Yivli Minare" → "yivli-minare"
 function yerKimligi(ad) {
   return ad
@@ -1640,6 +1680,71 @@ const yerler = [
         ]
       }
     ]
+  },
+  {
+    ad: "Efes Antik Kenti",
+    gecmis: GECMIS_EFES,
+    // Kaynak numaraları [n] → bu yerin kaynaklar listesi (12 Aralık 2026'da bakıldı)
+    kaynaklar: [
+      { kunye: "T.C. Kültür ve Turizm Bakanlığı. Efes Örenyeri (muze.gov.tr).", adres: "https://muze.gov.tr/muze-detay?SectionId=EFS01&DistId=EFS" },
+      { kunye: "UNESCO Dünya Mirası Merkezi. Ephesus (Dünya Mirası Listesi, 2015).", adres: "https://whc.unesco.org/en/list/1018" }
+    ],
+    bilgi: { mimar: "Tek bir mimarı yok; yeni kenti MÖ 4. yüzyılda Lysimakhos kurdu [2]", tarih: "MÖ 7. binyıldan beri yerleşim [2]; Celsus Kütüphanesi MS 2. yüzyıl [1]", unesco: "2015'ten beri Dünya Mirası Listesi'nde [2]" },
+    tarihce: {
+      metin: "Efes, İzmir'in Selçuk ilçesinde, Antik Çağ'ın en önemli kentlerinden biridir; Antik Çağ'da Anadolu'nun başkenti sayılan görkemli bir metropoldü [1]. Kent, Kaystros (Küçük Menderes) Irmağı'nın eski ağzında kuruldu; ırmağın getirdiği alüvyon kıyıyı batıya ittikçe kent ve limanları birkaç kez yer değiştirdi [2]. Efes 2015'te UNESCO Dünya Mirası Listesi'ne girdi [2].",
+      devami: [
+        { baslik: "9000 yıllık bir yerleşim", metin: "Efes'in tarihi MÖ 7000'lere kadar uzanır [1]. UNESCO'ya göre ilk yerleşim MÖ 7. binyılda Çukuriçi Höyüğü'nde başladı ve yerleşim bugün Selçuk'ta sürüyor [2]. Efes; tarih öncesinden başlayarak Hellenistik, Roma, Bizans (Doğu Roma), Beylikler ve Osmanlı dönemleri boyunca kesintisiz yerleşim gördü ve her zaman politik ve ticari bir merkez oldu [1]." },
+        { baslik: "Artemis Tapınağı", metin: "Artemis kutsal alanı MÖ 2. binyılda kuruldu [2]. Anadolu'nun ana tanrıça (Kybele) geleneğine dayanan Artemis Tapınağı, antik dünyanın yedi harikasından biridir [1]. Bugün tapınaktan geriye çok az şey kaldı [2]." },
+        { baslik: "Hellenistik ve Roma kenti", metin: "Büyük İskender'in komutanlarından Lysimakhos, MÖ 4. yüzyılda yeni kenti kurdu [2]. Anadolu MÖ 133'te Roma yönetimine geçti ve Efes, Asya eyaletinin başkenti oldu [2]. Kent, Doğu ile Batı arasında başlıca kapı ve önemli bir liman kentiydi [1]." },
+        { baslik: "Celsus Kütüphanesi ve büyük tiyatro", metin: "Efes'in en ünlü kalıntısı MS 2. yüzyıla tarihlenen Celsus Kütüphanesi'dir; İskenderiye ve Pergamon'dan sonra antik çağın en önemli kütüphanelerinden biri sayılır [1]. Büyük tiyatro yaklaşık 25 bin kişiliktir; meclis ve konser salonu olarak kullanılan odeon ise yaklaşık 1800 kişiliktir [1]. Kuretler Caddesi üzerinde İmparator Hadrianus adına yapılan Hadrianus Kapısı ve Hadrianus Tapınağı bulunur [1]. Örenyerinin aralarında üç kilometre olan “aşağı” ve “yukarı” adlı iki kapısı vardır [1]." },
+        { baslik: "Yamaç Evler", metin: "Kazılarda tören yolu boyunca Celsus Kütüphanesi ile birlikte Roma dönemine ait yamaç evler de ortaya çıkarıldı [2]. Yamaç Evler örenyeri içinde ayrı bir girişle gezilir [1]." },
+        { baslik: "Hristiyanlık ve sonraki dönemler", metin: "MS 5. yüzyılda hac ziyaretleri, Meryem Kilisesi ve Ayasuluk Tepesi'ndeki Aziz Yuhanna Bazilikası gibi Hristiyan yerlerine kaydı [2]. Hz. Meryem'in İsa'nın annesi olarak kabul edildiği 431 tarihli Ekümenik Konsil, Meryem Kilisesi'nde toplandı [1]. Efes'te 431 ve 449 yıllarında iki kilise konsili toplandı [2]. Selçuk'taki İsa Bey Camii ve Orta Çağ yerleşimi, kentin sonraki Türk dönemlerinin izleridir [2]." },
+        { baslik: "Kazılar ve bugün", metin: "Efes'teki kazıların geçmişi 125 yıla yaklaşıyor ve kentin henüz tamamı ortaya çıkarılmadı [1]. Örenyeri yılda ortalama 1,5 milyon ziyaretçi ağırlıyor [1]." }
+      ]
+    },
+    ziyaret: { saat: "08.00–18.00", gise: "17.30", gunler: "Her gün açık", kaynak: "muze.gov.tr", adres: "https://muze.gov.tr/muze-detay?SectionId=EFS01&DistId=EFS", kontrol: "12 Aralık 2026" },
+    harita: { enlem: 37.9395, boylam: 27.3410 },
+    modeller: [],
+    geziSuresi: 150,
+    konum: "Selçuk, İzmir",
+    kategori: "Antik kent",
+    altKategori: "Antik kentler",
+    fotograflar: [
+      commonsFoto("Ephesus - Celsus Library.jpg"),
+      commonsFoto("Ephesus - Ancient Greek theatre.jpg"),
+      commonsFoto("Ephesus - Arcadiane Street 01.jpg")
+    ]
+  },
+  {
+    ad: "Göbeklitepe Örenyeri",
+    gecmis: GECMIS_GOBEKLI,
+    kaynaklar: [
+      { kunye: "T.C. Kültür ve Turizm Bakanlığı. Göbeklitepe Örenyeri (muze.gov.tr).", adres: "https://muze.gov.tr/muze-detay?SectionId=SGT01&DistId=SGT" },
+      { kunye: "UNESCO Dünya Mirası Merkezi. Göbekli Tepe (Dünya Mirası Listesi, 2018).", adres: "https://whc.unesco.org/en/list/1572/" }
+    ],
+    bilgi: { mimar: "Avcı-toplayıcı topluluklar yaptı [2]", tarih: "Yaklaşık MÖ 9600–8200 [2]; kazılar 1995'te başladı [1]", unesco: "2018'den beri Dünya Mirası Listesi'nde [2]" },
+    tarihce: {
+      metin: "Göbeklitepe, Şanlıurfa'da, Örencik köyü yakınlarında, Harran Ovası'na hâkim bir tarih öncesi yerleşimdir [1]. Anıtsal yapıları, Çanak Çömleksiz Neolitik Çağ'da, yaklaşık MÖ 9600–8200 yılları arasında avcı-toplayıcılar yaptı [2]. Göbeklitepe 2018'de UNESCO Dünya Mirası Listesi'ne girdi [1] [2].",
+      devami: [
+        { baslik: "Tarihin sıfır noktası", metin: "Yaklaşık 12 bin yıllık geçmişiyle Göbeklitepe, dünyanın bilinen en eski ve en büyük tapınma (kült) merkezi sayılır [1]. Avcı-toplayıcılıktan ilk çiftçi topluluklara geçişin yaşandığı Yukarı Mezopotamya'dadır [2]. Yapıların toplumsal etkinlikler ve törenler için, belki de ölü gömme törenleri için kullanıldığı düşünülüyor [2]. Göbeklitepe MÖ 8000 dolaylarına kadar kullanıldıktan sonra terk edildi [1]." },
+        { baslik: "T biçimli dikilitaşlar", metin: "En ilginç buluntular “T” biçimli anıtsal dikilitaşlardır [1]. Bu dikilitaşların 10–12 tanesi daire biçiminde dizilip araları taş duvarlarla örülür; ortadaki bir çift büyük dikilitaşla birlikte yuvarlak ya da oval kapalı mekânlar oluşturur [1]. Dikilitaşlar hemen yanındaki kireçtaşı düzlükten oyuldu; bu da usta zanaatkârların varlığına işaret eder [2]." },
+        { baslik: "Taştaki hayvanlar", metin: "Dikilitaşların çoğunda insan, hayvan ya da soyut semboller vardır; üç boyutlu hayvan kabartmaları da bulunur [1]. Kollar, eller ve parmaklar işlenmiş dikilitaşlar stilize insan heykelleri olarak yorumlanıyor [1]. Bazı dikilitaşlarda kemer ve peştamal gibi giysiler de görülür [2]. Leopar, yaban domuzu, leylek, tilki, ceylan, akrep ve yılan kabartmaları dönemin inancıyla ilgili önemli bulgulardır [1]." },
+        { baslik: "Kaynakların ayrıştığı noktalar", metin: "Dikilitaşların boyu konusunda kaynaklar ayrışıyor: Bakanlığın sayfası boylarının 6 metreyi, ağırlıklarının 40 tonu bulabildiğini yazar [1]; UNESCO ise bazılarının 5,5 metreye kadar yükseldiğini belirtir [2]. Burada yaşanıp yaşanmadığı konusunda da kaynaklar ayrışıyor: Bakanlık Göbeklitepe'nin yerleşim yeri olarak kullanılmadığını yazar [1]; UNESCO'ya göre son kazılarda konut olduğu düşünülen, anıtsal olmayan yapılar da bulundu [2]. Kazılarda altı mekân ortaya çıkarıldı; jeomanyetik ölçümler bu mekânların sayısının 20'yi bulduğunu gösteriyor [1]." },
+        { baslik: "Kazılar ve bugün", metin: "Kazıları 1995'te Alman arkeolog Prof. Dr. Klaus Schmidt başlattı ve 2014'teki ölümüne dek 20 yıl sürdürdü [1]. 2014'ten beri kazıları, Kültür ve Turizm Bakanlığı'nın izniyle Şanlıurfa Müzesi, Alman Arkeoloji Enstitüsü ile birlikte yürütüyor [2]. A, B, C ve D olarak bölümlere ayrılan kazı alanının üstü kapatıldı ve çevresine yürüyüş yolu yapıldı [1]. Buluntular ve Göbeklitepe'nin bir kopyası Şanlıurfa Arkeoloji Müzesi'nde sergileniyor [1]." }
+      ]
+    },
+    ziyaret: { saat: "08.30–17.30", gise: "17.00", gunler: "Her gün açık", kaynak: "muze.gov.tr", adres: "https://muze.gov.tr/muze-detay?SectionId=SGT01&DistId=SGT", kontrol: "12 Aralık 2026" },
+    harita: { enlem: 37.22324, boylam: 38.92236 },
+    modeller: [],
+    geziSuresi: 90,
+    konum: "Haliliye, Şanlıurfa",
+    kategori: "Arkeolojik alan",
+    altKategori: "Arkeolojik kazı alanları",
+    fotograflar: [
+      commonsFoto("Urfa Göbeklitepe Building A 5296.jpg"),
+      commonsFoto("Göbeklitepe Building C 3143.jpg"),
+      commonsFoto("Göbeklitepe Building D 5350.jpg")
+    ]
   }
 ];
 
@@ -1694,7 +1799,9 @@ const SITE_KAYNAKLARI = [
       { kunye: "Karain Cave. Vikipedi (İngilizce), koordinatlar.", adres: "https://en.wikipedia.org/wiki/Karain_Cave" },
       { kunye: "Termessos. Vikipedi (İngilizce), koordinatlar.", adres: "https://en.wikipedia.org/wiki/Termessos" },
       { kunye: "Yivli Minaret Mosque. Vikipedi (İngilizce), koordinatlar.", adres: "https://en.wikipedia.org/wiki/Yivli_Minaret_Mosque" },
-      { kunye: "Alanya Castle. Vikipedi (İngilizce), koordinatlar.", adres: "https://en.wikipedia.org/wiki/Alanya_Castle" }
+      { kunye: "Alanya Castle. Vikipedi (İngilizce), koordinatlar.", adres: "https://en.wikipedia.org/wiki/Alanya_Castle" },
+      { kunye: "Ephesus. Vikipedi (İngilizce), koordinatlar.", adres: "https://en.wikipedia.org/wiki/Ephesus" },
+      { kunye: "UNESCO Dünya Mirası Merkezi. Göbekli Tepe, koordinatlar.", adres: "https://whc.unesco.org/en/list/1572/" }
     ]
   },
   {
@@ -1711,6 +1818,8 @@ const SITE_KAYNAKLARI = [
     baslik: "Ziyaret saatleri",
     tur: "diger",
     kaynaklar: [
+      { kunye: "T.C. Kültür ve Turizm Bakanlığı. Efes Örenyeri, ziyaret bilgileri (muze.gov.tr), 12 Aralık 2026'da bakıldı.", adres: "https://muze.gov.tr/muze-detay?SectionId=EFS01&DistId=EFS" },
+      { kunye: "T.C. Kültür ve Turizm Bakanlığı. Göbeklitepe Örenyeri, ziyaret bilgileri (muze.gov.tr), 12 Aralık 2026'da bakıldı.", adres: "https://muze.gov.tr/muze-detay?SectionId=SGT01&DistId=SGT" },
       { kunye: "T.C. Kültür ve Turizm Bakanlığı. Aspendos Örenyeri, ziyaret bilgileri (muze.gov.tr), 25 Kasım 2026'da bakıldı.", adres: "https://muze.gov.tr/muze-detay?SectionId=ASP01&DistId=ASP" },
       { kunye: "T.C. Kültür ve Turizm Bakanlığı. Perge Örenyeri, ziyaret bilgileri (muze.gov.tr), 25 Kasım 2026'da bakıldı.", adres: "https://muze.gov.tr/muze-detay?SectionId=PRG01&DistId=PRG" },
       { kunye: "T.C. Kültür ve Turizm Bakanlığı. Karain Mağarası, ziyaret bilgileri (muze.gov.tr), 25 Kasım 2026'da bakıldı.", adres: "https://muze.gov.tr/muze-detay?sectionId=KRM01&distId=MRK" },
@@ -1768,13 +1877,21 @@ const SITE_KAYNAKLARI = [
       { kunye: "Karain Mağarası, Buzul Çağı: tahminî canlandırma. EŞİK'teki kaynaklı bilgilerden yazılan tarifle yapay zekâ (Canva) ile üretildi, 10 Aralık 2026. Fotoğraf ya da belge değildir.", adres: "karain.jpg" },
       { kunye: "Yivli Minare, 14. yüzyıl sonu: tahminî canlandırma. EŞİK'teki kaynaklı bilgilerden yazılan tarifle yapay zekâ (Canva) ile üretildi, 10 Aralık 2026. Fotoğraf ya da belge değildir.", adres: "yivli-minare.jpg" },
       { kunye: "Termessos Antik Kenti, MS 2. yüzyıl: tahminî canlandırma. EŞİK'teki kaynaklı bilgilerden yazılan tarifle yapay zekâ (Canva) ile üretildi, 10 Aralık 2026. Fotoğraf ya da belge değildir.", adres: "termessos.jpg" },
-      { kunye: "Alanya Kalesi, 1230'lar: tahminî canlandırma. EŞİK'teki kaynaklı bilgilerden yazılan tarifle yapay zekâ (Canva) ile üretildi, 10 Aralık 2026. Fotoğraf ya da belge değildir.", adres: "alanya.jpg" }
+      { kunye: "Alanya Kalesi, 1230'lar: tahminî canlandırma. EŞİK'teki kaynaklı bilgilerden yazılan tarifle yapay zekâ (Canva) ile üretildi, 10 Aralık 2026. Fotoğraf ya da belge değildir.", adres: "alanya.jpg" },
+      { kunye: "Efes Antik Kenti, MS 2. yüzyıl: tahminî canlandırma. EŞİK'teki kaynaklı bilgilerden yazılan tarifle yapay zekâ (Canva) ile üretildi, 13 Aralık 2026. Fotoğraf ya da belge değildir.", adres: "efes.jpg" },
+      { kunye: "Göbeklitepe Örenyeri, yaklaşık MÖ 9000: tahminî canlandırma. EŞİK'teki kaynaklı bilgilerden yazılan tarifle yapay zekâ (Canva) ile üretildi, 12 Aralık 2026. Fotoğraf ya da belge değildir.", adres: "gobeklitepe.jpg" }
     ]
   },
   {
     baslik: "Fotoğraflar",
     tur: "gorsel",
     kaynaklar: [
+      { kunye: "Efes Antik Kenti, Celsus Kütüphanesi: \"Ephesus - Celsus Library\". Fotoğraf: Bernard Gagnon, 2014. Wikimedia Commons, CC BY-SA 3.0.", adres: "https://commons.wikimedia.org/wiki/File:Ephesus_-_Celsus_Library.jpg" },
+      { kunye: "Efes Antik Kenti, büyük tiyatro: \"Ephesus - Ancient Greek theatre\". Fotoğraf: Bernard Gagnon, 2014. Wikimedia Commons, CC BY-SA 3.0.", adres: "https://commons.wikimedia.org/wiki/File:Ephesus_-_Ancient_Greek_theatre.jpg" },
+      { kunye: "Efes Antik Kenti, Arkadiane Caddesi: \"Ephesus - Arcadiane Street 01\". Fotoğraf: Bernard Gagnon, 2014. Wikimedia Commons, CC BY-SA 3.0.", adres: "https://commons.wikimedia.org/wiki/File:Ephesus_-_Arcadiane_Street_01.jpg" },
+      { kunye: "Göbeklitepe, A yapısı: \"Urfa Göbeklitepe Building A 5296\". Fotoğraf: Dick Osseman (Dosseman), 2019. Wikimedia Commons, CC BY-SA 4.0.", adres: "https://commons.wikimedia.org/wiki/File:Urfa_G%C3%B6beklitepe_Building_A_5296.jpg" },
+      { kunye: "Göbeklitepe, C yapısındaki kabartmalı dikilitaş: \"Göbeklitepe Building C 3143\". Fotoğraf: Dick Osseman (Dosseman), 2014. Wikimedia Commons, CC BY-SA 4.0.", adres: "https://commons.wikimedia.org/wiki/File:G%C3%B6beklitepe_Building_C_3143.jpg" },
+      { kunye: "Göbeklitepe, D yapısı: \"Göbeklitepe Building D 5350\". Fotoğraf: Dick Osseman (Dosseman), 2019. Wikimedia Commons, CC BY-SA 4.0.", adres: "https://commons.wikimedia.org/wiki/File:G%C3%B6beklitepe_Building_D_5350.jpg" },
       { kunye: "Aspendos Antik Tiyatrosu: \"Aspendos Amphitheatre\". Fotoğraf: Saffron Blaze. Wikimedia Commons, CC BY-SA 3.0.", adres: "https://commons.wikimedia.org/wiki/File:Aspendos_Amphitheatre.jpg" },
       { kunye: "Aspendos Antik Tiyatrosu: \"Aspendosgenis\". Fotoğraf: Brncakir., 2023. Wikimedia Commons, CC BY-SA 4.0.", adres: "https://commons.wikimedia.org/wiki/File:Aspendosgenis.jpg" },
       { kunye: "Aspendos Antik Tiyatrosu: \"Antalya'daki Aspendos Antik Tiyatrosu'nun içten fotoğrafı.\". Fotoğraf: YusseleE, 2025. Wikimedia Commons, CC0.", adres: "https://commons.wikimedia.org/wiki/File:Antalya%27daki_Aspendos_Antik_Tiyatrosu%27nun_i%C3%A7ten_foto%C4%9Fraf%C4%B1..jpg" },
