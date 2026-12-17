@@ -16,6 +16,10 @@ const ESIK_CEVIRI_HARITA = {"ui": {"Fotoğraflar": "Photos", "Fotoğraf:": "Phot
     dil = localStorage.getItem("esik-dil") === "en" ? "en" : "tr";
   } catch (e) { /* depolama kapalı */ }
   window.ESIK_DIL = dil;
+  // Tarayıcının kendi çevirisi (ör. Chrome "Çevir") EŞİK'in diliyle karışmasın.
+  document.documentElement.setAttribute("translate", "no");
+  document.documentElement.classList.add("notranslate");
+  if (!document.querySelector('meta[name="google"]')) { const m = document.createElement("meta"); m.name = "google"; m.content = "notranslate"; (document.head || document.documentElement).appendChild(m); }
 
   const YERLER = (function () { try { return Function("return typeof yerler !== 'undefined' ? yerler : null")(); } catch (e) { return null; } })();
   const SORULAR = (function () { try { return Function("return typeof BILGI_SORULARI !== 'undefined' ? BILGI_SORULARI : null")(); } catch (e) { return null; } })();
@@ -33,8 +37,10 @@ const ESIK_CEVIRI_HARITA = {"ui": {"Fotoğraflar": "Photos", "Fotoğraf:": "Phot
     d.title = dil === "en" ? "Türkçe" : "English";
     d.setAttribute("data-ceviri-yok", "");
     d.addEventListener("click", () => {
-      try { localStorage.setItem("esik-dil", dil === "en" ? "tr" : "en"); } catch (e) { /* */ }
-      const u = new URL(location.href); u.searchParams.delete("lang");
+      const yeni = dil === "en" ? "tr" : "en";
+      try { localStorage.setItem("esik-dil", yeni); } catch (e) { /* */ }
+      // Adrese de yaz: depolama kapalı ya da eski önbellek olsa bile dil değişsin.
+      const u = new URL(location.href); u.searchParams.set("lang", yeni);
       location.replace(u.toString());
     });
     const ust = document.querySelector(".ust-menu");
@@ -76,6 +82,7 @@ const ESIK_CEVIRI_HARITA = {"ui": {"Fotoğraflar": "Photos", "Fotoğraf:": "Phot
     [/\bMÖ (\d+)/g, "$1 BC"], [/\bMS (\d+)/g, "AD $1"],
     [/(\d+)\. yüzyıl(ın)?/g, (m, n) => sira(n) + " century"],
     [/(\d+) dakika/g, "$1 min"], [/(\d+) dk\b/g, "$1 min"], [/(\d+) saat\b/g, "$1 h"], [/(\d+) sa\b/g, "$1 h"],
+    [/ — favorilere ekle$/, " — add to favourites"], [/ favorilerinde, çıkarmak için bas$/, " is in your favourites, press to remove"],
     [/(\d+) km\b/g, "$1 km"], [/(\d+) yer\b/g, "$1 places"], [/(\d+) kaynak\b/g, "$1 sources"], [/(\d+) soru\b/g, "$1 questions"]
   ];
   function sira(n) { n = Number(n); const s = n % 100 > 10 && n % 100 < 14 ? "th" : ({ 1: "st", 2: "nd", 3: "rd" }[n % 10] || "th"); return n + s; }
